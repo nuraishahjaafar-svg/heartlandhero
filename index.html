@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartland Hero: The Social Sustainability Mission</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap');
+        body { font-family: 'Lexend', sans-serif; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <div id="game-container" class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8 bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+            <div>
+                <h1 class="text-2xl font-bold text-indigo-700">Heartland Hero 🇸🇬</h1>
+                <p class="text-sm text-slate-500 font-medium">Urban Planning Mission: Social Sustainability</p>
+            </div>
+            <div class="text-right">
+                <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400 mb-1">Mission Progress</div>
+                <div class="w-32 bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
+                    <div id="progress-bar" class="bg-indigo-500 h-full transition-all duration-700" style="width: 5%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Panel -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-white p-4 rounded-2xl border-b-4 border-emerald-500 shadow-sm flex items-center gap-4">
+                <div class="bg-emerald-100 p-3 rounded-xl text-2xl">🤝</div>
+                <div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase">Interaction Score</div>
+                    <div id="interaction-display" class="text-xl font-bold text-emerald-600">0</div>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border-b-4 border-blue-500 shadow-sm flex items-center gap-4">
+                <div class="bg-blue-100 p-3 rounded-xl text-2xl">🌍</div>
+                <div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase">Inclusivity Score</div>
+                    <div id="inclusivity-display" class="text-xl font-bold text-blue-600">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Display -->
+        <div id="scene-card" class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-slate-100 flex flex-col md:flex-row">
+            <!-- Visual Side -->
+            <div id="visual-panel" class="md:w-1/3 bg-indigo-50 flex flex-col items-center justify-center p-8 border-b md:border-b-0 md:border-r border-slate-100">
+                <div id="image-container" class="text-8xl mb-4 select-none drop-shadow-lg">🏘️</div>
+                <div id="location-tag" class="px-4 py-1.5 rounded-full bg-white text-indigo-600 text-xs font-bold uppercase tracking-widest shadow-sm border border-indigo-100">
+                    Town Council HQ
+                </div>
+            </div>
+            
+            <!-- Content Side -->
+            <div class="md:w-2/3 p-8 md:p-12 relative">
+                <div id="content-area" class="fade-in">
+                    <!-- Dynamic Content -->
+                </div>
+
+                <div id="feedback-area" class="hidden mt-6 fade-in">
+                    <!-- Choice Feedback -->
+                </div>
+
+                <div id="options-area" class="mt-10 grid grid-cols-1 gap-4">
+                    <!-- Choice Buttons -->
+                </div>
+
+                <div id="navigation-area" class="hidden mt-10 flex flex-col sm:flex-row gap-4">
+                    <button id="next-btn" class="w-full bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 flex items-center justify-center gap-2">
+                        <span id="next-btn-text">Continue Mission</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-8 text-center text-xs text-slate-400 font-medium">
+            Geography Unit: Sustainable Living in Singapore • Sec 2 G2
+        </footer>
+    </div>
+
+    <script>
+        const state = {
+            currentScene: 'start',
+            interaction: 0,
+            inclusivity: 0,
+            hasAnswered: false
+        };
+
+        const scenes = {
+            start: {
+                location: "Planning HQ",
+                title: "The Town Planner Mission",
+                text: "Hello, Junior Planner! You’ve been assigned to <b>Taman Bahagia</b>. Our goal is <b>Social Sustainability</b>—building a neighborhood where people talk to each other (Interaction) and everyone, regardless of age or ability, feels welcome (Inclusivity). Can you help rejuvenate our 10 key facilities?",
+                image: "📋",
+                isStory: true,
+                options: [{ text: "Start the Rejuvenation Project", next: "voidDeck" }]
+            },
+            voidDeck: {
+                location: "HDB Void Deck",
+                title: "1. The Social Connector",
+                text: "The <b>void deck</b> is the 'living room' of our HDB blocks. Currently, it's just an empty space people walk through. How can we encourage neighbors to actually stop and mingle?",
+                image: "🏢",
+                options: [
+                    { 
+                        text: "Add a 'Residents' Corner' with communal tables, a bookshelf, and game sets.", 
+                        next: "therapeuticGarden", 
+                        interaction: 15, inclusivity: 10, isCorrect: true,
+                        feedback: "Great! Providing furniture and 'conversation starters' like books helps break the ice between neighbors and builds community identity." 
+                    },
+                    { 
+                        text: "Install more bright lights but keep the floor empty for easy cleaning.", 
+                        next: "therapeuticGarden", 
+                        interaction: -5, inclusivity: 0, isCorrect: false,
+                        feedback: "While clean, an empty space doesn't invite people to stay. We need 'anchors' like seating to encourage social interaction." 
+                    }
+                ]
+            },
+            therapeuticGarden: {
+                location: "Activity Centre",
+                title: "2. The Healing Garden",
+                text: `Many seniors stay indoors because the open park is too hot. Let's build a <b>Healing Garden</b>!<br><br>
+                <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-100 text-sm">
+                    <b>💡 Concept: Healing Garden</b><br>
+                    A garden designed to soothe the mind. It includes <b>fragrant plants</b> (smell), <b>raised planters</b> (no bending down), and <b>shaded seating</b>.
+                </div><br>How do we make it truly inclusive?`,
+                image: "🌸",
+                options: [
+                    { 
+                        text: "Use raised planter boxes and non-slip, wide wheelchair-friendly paths.", 
+                        next: "playground", 
+                        interaction: 5, inclusivity: 20, isCorrect: true,
+                        feedback: "Perfect! Raised planters allow those with mobility issues or in wheelchairs to enjoy gardening comfortably." 
+                    },
+                    { 
+                        text: "Plant a beautiful rose garden behind a decorative fence to keep it safe.", 
+                        next: "playground", 
+                        interaction: 0, inclusivity: -10, isCorrect: false,
+                        feedback: "A fence is a physical barrier. Social sustainability is about removing barriers so everyone can access the amenity." 
+                    }
+                ]
+            },
+            playground: {
+                location: "Central Park",
+                title: "3. Play For All",
+                text: "The current <b>playground</b> has a lot of stairs and sand. This makes it hard for children with physical disabilities to play. What's the fix?",
+                image: "🛝",
+                options: [
+                    { 
+                        text: "Build an 'All-Abilities Playground' with wheelchair swings and sensory play panels.", 
+                        next: "fitnessCorner", 
+                        interaction: 10, inclusivity: 25, isCorrect: true,
+                        feedback: "Inclusivity means every child plays together! This ensures no child is left watching from the sidelines due to their ability." 
+                    },
+                    { 
+                        text: "Build a separate smaller playground for kids with special needs elsewhere.", 
+                        next: "fitnessCorner", 
+                        interaction: -10, inclusivity: -5, isCorrect: false,
+                        feedback: "Separating groups can lead to social exclusion. We want 'integrated' facilities where children of all abilities interact." 
+                    }
+                ]
+            },
+            fitnessCorner: {
+                location: "Open Plaza",
+                title: "4. Fitness for 3-Generations",
+                text: "Only young adults use the current pull-up bars. How can we make the <b>fitness corner</b> a '3-Generation' (3G) space?",
+                image: "💪",
+                options: [
+                    { 
+                        text: "Install low-impact machines for seniors next to a mini-gym for adults and play equipment for toddlers.", 
+                        next: "kopitiam", 
+                        interaction: 20, inclusivity: 15, isCorrect: true,
+                        feedback: "Excellent. This allows grandparents to exercise while keeping an eye on their grandkids—encouraging multi-generational bonding!" 
+                    },
+                    { 
+                        text: "Replace all old gear with high-tech heavy weights for serious athletes.", 
+                        next: "kopitiam", 
+                        interaction: 5, inclusivity: -15, isCorrect: false,
+                        feedback: "This excludes seniors and children. An inclusive neighborhood needs facilities for all physical levels and age groups." 
+                    }
+                ]
+            },
+            kopitiam: {
+                location: "Town Centre",
+                title: "5. Preserving Kopitiam Vibes",
+                text: "The local <b>shophouses</b> are losing their charm. How can we keep the 'Kopitiam' (coffee shop) culture alive for everyone?",
+                image: "☕",
+                options: [
+                    { 
+                        text: "Subsidise rents for traditional coffee shops that provide low-cost meals for low-income residents.", 
+                        next: "rooftopFarm", 
+                        interaction: 15, inclusivity: 20, isCorrect: true,
+                        feedback: "Affordable food is a huge part of inclusivity. It keeps the town centre accessible to all residents regardless of income." 
+                    },
+                    { 
+                        text: "Turn the shophouses into a high-end air-conditioned shopping mall with luxury brands.", 
+                        next: "rooftopFarm", 
+                        interaction: -5, inclusivity: -20, isCorrect: false,
+                        feedback: "High costs can alienate residents. Socially sustainable amenities should cater to the diverse needs of the local community." 
+                    }
+                ]
+            },
+            rooftopFarm: {
+                location: "Carpark Rooftop",
+                title: "6. The Edible Garden",
+                text: "The multi-storey carpark roof is empty. Let's build a <b>Community Urban Farm</b>! Who should manage it?",
+                image: "🌽",
+                options: [
+                    { 
+                        text: "Create a volunteer group of residents from different races and ages to grow food together.", 
+                        next: "shelteredWalkway", 
+                        interaction: 25, inclusivity: 15, isCorrect: true,
+                        feedback: "Shared goals like gardening are powerful for building 'Kampung Spirit' and social interaction across different backgrounds." 
+                    },
+                    { 
+                        text: "Hire a private company to grow organic vegetables for export.", 
+                        next: "shelteredWalkway", 
+                        interaction: -10, inclusivity: 0, isCorrect: false,
+                        feedback: "This is productive but doesn't build community. Residents lose the opportunity to interact and feel a sense of belonging." 
+                    }
+                ]
+            },
+            shelteredWalkway: {
+                location: "Pathway to MRT",
+                title: "7. More than just a Roof",
+                text: "The <b>sheltered linkway</b> protects us from rain. Can it also help social interaction?",
+                image: "🌂",
+                options: [
+                    { 
+                        text: "Make it wider and add 'Buddy Benches' for people to rest and talk.", 
+                        next: "careCentre", 
+                        interaction: 15, inclusivity: 10, isCorrect: true,
+                        feedback: "Buddy benches signal that a space is for resting and chatting, transforming a pathway into a social facility." 
+                    },
+                    { 
+                        text: "Keep it narrow so people can walk faster to catch the train.", 
+                        next: "careCentre", 
+                        interaction: -10, inclusivity: -5, isCorrect: false,
+                        feedback: "Efficiency is important, but 'transit-only' designs often discourage the casual greetings that build neighborhood ties." 
+                    }
+                ]
+            },
+            careCentre: {
+                location: "Social Hub",
+                title: "8. The Inter-generational Link",
+                text: "We are building a <b>Childcare</b> and a <b>Senior Day Care</b>. Where should they be placed?",
+                image: "👵",
+                options: [
+                    { 
+                        text: "Side-by-side with a shared playground and garden for joint activities.", 
+                        next: "pavilion", 
+                        interaction: 30, inclusivity: 10, isCorrect: true,
+                        feedback: "Co-location allows different age groups to bond. It reduces senior isolation and teaches children social empathy." 
+                    },
+                    { 
+                        text: "In different blocks to avoid noise complaints.", 
+                        next: "pavilion", 
+                        interaction: -10, inclusivity: 0, isCorrect: false,
+                        feedback: "While quiet, this creates social silos. Integrated facilities are key to a socially sustainable neighborhood." 
+                    }
+                ]
+            },
+            pavilion: {
+                location: "Precinct Pavilion",
+                title: "9. The Multi-Purpose Hall",
+                text: "The <b>Precinct Pavilion</b> is often used for events. What can we do when it's free to encourage interaction?",
+                image: "🎪",
+                options: [
+                    { 
+                        text: "Organize 'Free Movie Nights' or 'Community Art Jams' for all residents.", 
+                        next: "heritageTrail", 
+                        interaction: 20, inclusivity: 10, isCorrect: true,
+                        feedback: "Regular community programming turns an empty facility into a vibrant heart for social interaction." 
+                    },
+                    { 
+                        text: "Leave it empty so it's always ready for a booking.", 
+                        next: "heritageTrail", 
+                        interaction: 0, inclusivity: 0, isCorrect: false,
+                        feedback: "Underused facilities are a wasted opportunity for building community spirit. Active usage is always better!" 
+                    }
+                ]
+            },
+            heritageTrail: {
+                location: "Neighborhood Loop",
+                title: "10. The Story Trail",
+                text: "Final task! We want to create a <b>Heritage Trail</b> to show the history of our town. How do we make it accessible?",
+                image: "📜",
+                options: [
+                    { 
+                        text: "Include audio-descriptions via QR codes and tactile (braille) maps for all residents.", 
+                        next: "ending", 
+                        interaction: 5, inclusivity: 30, isCorrect: true,
+                        feedback: "Excellent! Inclusivity means the town's history is accessible to everyone, including those with different physical needs." 
+                    },
+                    { 
+                        text: "Write long essays on tall metal signs along a steep hill.", 
+                        next: "ending", 
+                        interaction: 0, inclusivity: -15, isCorrect: false,
+                        feedback: "This makes the facility difficult for seniors or those with disabilities to access. Accessibility is key to inclusivity." 
+                    }
+                ]
+            },
+            ending: {
+                location: "Planner's Office",
+                title: "Mission Accomplished!",
+                text: "You have reviewed all 10 areas! Let's see how your planning decisions impacted the residents of Taman Bahagia.",
+                image: "🏆",
+                isStory: true,
+                options: [{ text: "See Final Project Report", next: "report" }]
+            },
+            report: {
+                location: "Town Council Hall",
+                title: "Your Impact Report",
+                text: "", 
+                image: "📊",
+                isStory: true,
+                options: [{ text: "Enter Reflection Corner", next: "reflection" }]
+            },
+            reflection: {
+                location: "Reflection Corner",
+                title: "Linking to Geography",
+                text: `<b>Take a moment to think about your journey:</b><br><br>
+                1. Look at your <b>Inclusivity Score</b>. Why is it important to design for both a toddler and a senior in the same space?<br><br>
+                2. Which facility do you think encouraged the most <b>Social Interaction</b>? Why?<br><br>
+                3. How does a 'sustainable neighborhood' help make Singapore a better home for everyone?`,
+                image: "💡",
+                isStory: true,
+                options: [{ text: "Restart Mission", next: "start", reset: true }]
+            }
+        };
+
+        function renderScene() {
+            const scene = scenes[state.currentScene];
+            state.hasAnswered = false;
+
+            document.getElementById('image-container').innerText = scene.image;
+            document.getElementById('location-tag').innerText = scene.location;
+            document.getElementById('feedback-area').classList.add('hidden');
+            document.getElementById('navigation-area').classList.add('hidden');
+
+            // Progress Bar
+            const totalSteps = Object.keys(scenes).length - 2;
+            const currentIdx = Object.keys(scenes).indexOf(state.currentScene);
+            document.getElementById('progress-bar').style.width = `${Math.max(5, (currentIdx / totalSteps) * 100)}%`;
+
+            // Display Content
+            document.getElementById('content-area').innerHTML = `
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">${scene.title}</h2>
+                <div class="text-slate-600 leading-relaxed text-base md:text-lg">${scene.text}</div>
+            `;
+
+            // Options
+            const optionsArea = document.getElementById('options-area');
+            optionsArea.innerHTML = '';
+            scene.options.forEach(opt => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-5 rounded-2xl border-2 border-slate-100 hover:border-indigo-500 hover:bg-indigo-50 transition-all flex justify-between items-center group";
+                b.innerHTML = `<span class="font-semibold text-slate-700 group-hover:text-indigo-900">${opt.text}</span> <span class="text-slate-300 group-hover:text-indigo-500">→</span>`;
+                b.onclick = () => handleChoice(opt, b);
+                optionsArea.appendChild(b);
+            });
+
+            if (state.currentScene === 'report') {
+                const total = state.interaction + state.inclusivity;
+                let rank = total > 200 ? "Gold Platinum Planner" : (total > 130 ? "Silver Merit Planner" : "Junior Apprentice");
+                document.getElementById('content-area').innerHTML += `
+                    <div class="mt-8 p-6 bg-indigo-50 rounded-3xl border-2 border-indigo-100 text-center">
+                        <div class="text-5xl font-black text-indigo-600 mb-2">${total}</div>
+                        <div class="font-bold text-indigo-800 uppercase tracking-widest mb-4">Final Social Impact Score</div>
+                        <div class="text-lg font-bold text-slate-700">Rank: ${rank}</div>
+                    </div>
+                `;
+            }
+        }
+
+        function handleChoice(opt, element) {
+            if (state.hasAnswered && !scenes[state.currentScene].isStory) return;
+
+            if (opt.reset) {
+                state.interaction = 0;
+                state.inclusivity = 0;
+                state.currentScene = opt.next;
+                renderScene();
+                return;
+            }
+
+            if (scenes[state.currentScene].isStory) {
+                state.currentScene = opt.next;
+                renderScene();
+                return;
+            }
+
+            state.hasAnswered = true;
+            if (opt.interaction) state.interaction += opt.interaction;
+            if (opt.inclusivity) state.inclusivity += opt.inclusivity;
+            
+            document.getElementById('interaction-display').innerText = state.interaction;
+            document.getElementById('inclusivity-display').innerText = state.inclusivity;
+
+            const feedbackArea = document.getElementById('feedback-area');
+            feedbackArea.classList.remove('hidden');
+            const colorClass = opt.isCorrect ? 'bg-emerald-600' : 'bg-rose-600';
+            feedbackArea.innerHTML = `
+                <div class="${colorClass} text-white p-5 rounded-2xl shadow-lg border-b-4 border-black/20">
+                    <p class="font-bold mb-1">${opt.isCorrect ? '✨ Brilliant Planning!' : '🧐 Urban Lesson:'}</p>
+                    <p class="text-sm opacity-90">${opt.feedback}</p>
+                </div>
+            `;
+
+            document.getElementById('navigation-area').classList.remove('hidden');
+            document.getElementById('next-btn').onclick = () => {
+                state.currentScene = opt.next;
+                renderScene();
+            };
+        }
+
+        renderScene();
+    </script>
+</body>
+</html>
